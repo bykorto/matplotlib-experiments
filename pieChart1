@@ -1,0 +1,23 @@
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+
+plt.style.use('_mpl-gallery-nogrid')
+
+data = [5847399390, 3008548019, 1091499503, 67647812]
+dataLabels = ["a", "b", "c", "d"]
+colors = ["#F9BC0B", "#BEBEBE", "#FEF2CE", "#F2F2F2"]
+
+fig, ax = plt.subplots()
+ax.pie(data, colors = colors, labels = dataLabels, autopct='%1.1f%%',
+       labeldistance = 1.05,radius = 3, center = (4,4), 
+       wedgeprops = {"linewidth": 1, "edgecolor": "white"}, frame = False,
+       textprops={"fontfamily": "Helvetica", "fontsize": 24})
+
+ax.set(xlim = (0, 8), xticks = np.arange(1, 8),
+        ylim = (0, 8), yticks = np.arange(1,8))
+
+ax.set_title("BREAKDOWN OF ABCD, BY SEGMENT", 
+             fontfamily="Arial", fontsize=14, pad=20)
+    
+plt.show()
